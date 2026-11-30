@@ -1,0 +1,14 @@
+/* Dasar: warna, reset, tata letak halaman */
+:root{
+  --bg:#e7ecfa; --night-a:#0e1a52; --night-b:#26398f; --gold:#f4c95d; --navy:#142058;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0a1033;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1033;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Nunito',system-ui,sans-serif;line-height:1.55;min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:24px 18px 40px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

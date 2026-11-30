@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kartu Natal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/card.css">
+<link rel="stylesheet" href="css/scene.css">
+<link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+<main>
+  <article class="card" id="card">
+    <!-- Latar: siluet kelahiran Yesus (gambar di folder img) -->
+    <div class="scene-box" aria-hidden="true">
+      <div class="rays"></div>
+      <div class="halo"></div>
+      <img class="scene" src="img/natal-siluet.png" alt="">
+      <div class="spark"></div>
+    </div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="inner">
+      <div class="star" aria-hidden="true">
+        <svg viewBox="-50 -50 100 100"><path d="M0-44 L7-7 L44 0 L7 7 L0 44 L-7 7 L-44 0 L-7-7Z" fill="#f4c95d"/><path d="M0-26 L4-4 L26 0 L4 4 L0 26 L-4 4 L-26 0 L-4-4Z" fill="#fff4cc" transform="rotate(45)"/></svg>
+      </div>
+
+      <!-- Layar 1: penerima mengisi nama -->
+      <section class="view enter" id="v1">
+        <h1 id="t1" tabindex="-1">Ada kartu Natal untukmu</h1>
+        <p class="lead">Tulis namamu, lalu buka kartunya.</p>
+        <label for="nama">Namamu</label>
+        <input id="nama" type="text" maxlength="30" placeholder="Contoh: Sinta" autocomplete="off">
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" id="buka">Buka kartu</button>
+      </section>
+
+      <!-- Layar 2: ucapan dan ayat -->
+      <section class="view" id="v2" hidden>
+        <h2 id="t2" tabindex="-1">Selamat Natal</h2>
+        <p class="to">Untuk</p>
+        <p class="name" id="out"></p>
+        <blockquote class="verse" id="verse">
+          <p class="vtext" id="vtext"></p>
+          <p class="vref" id="vref"></p>
+        </blockquote>
+        <p class="from" id="from"></p>
+        <div class="chips" id="chips" role="group" aria-label="Ayat lain"></div>
+        <div class="actions">
+          <button class="btn" id="salin">Salin ucapan</button>
+          <button class="btn alt" id="balik">Ubah nama</button>
+          <button class="icon-btn" id="musik-btn" aria-label="Musik" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g class="note" fill="currentColor" stroke="currentColor">
+                <ellipse cx="6.5" cy="18" rx="3" ry="2.2" stroke="none"/>
+                <ellipse cx="16.5" cy="16" rx="3" ry="2.2" stroke="none"/>
+                <path d="M9 18V6M19 16V4" stroke-width="1.8" fill="none"/>
+                <path d="M9 6L19 4" stroke-width="3" fill="none"/>
+              </g>
+              <line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+      </section>
+    </div>
+  </article>
+</main>
+
+<!-- Urutan penting: data dan modul dulu, app.js terakhir -->
+<script src="js/config.js"></script>
+<script src="js/verses.js"></script>
+<script src="js/name-animation.js"></script>
+<script src="js/snow.js"></script>
+<script src="js/share.js"></script>
+<script src="js/music.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
